@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Love Animation 💖</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="scene">
+
+    <!-- 💖 خلفية القلوب -->
+    <div class="heart-container" id="container"></div>
+
+    <!-- 💌 الرسالة -->
+    <div class="message" id="message"></div>
+
+</div>
+
+<script>
+/* 💖 توليد القلوب في الخلفية */
+const container = document.getElementById("container");
+
+function createHeart() {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    let size = Math.random() * 20 + 10;
+    heart.style.width = size + "px";
+    heart.style.height = size + "px";
+
+    let duration = Math.random() * 5 + 3;
+    heart.style.animationDuration = duration + "s";
+
+    container.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, duration * 1000);
+}
+
+/* تشغيل مستمر */
+setInterval(createHeart, 200);
+
+
+/* 💌 كتابة الرسالة حرف حرف */
+let text = `I LOVE U MY HANDSOME MAN NEDJM 🤍
+
+You are my heart, my peace, my world  
+Without you, nothing feels the same  
+
+I don’t just love you… I feel you in everything 💫  
+
+With you, I want to continue life  
+Side by side, step by step  
+Through every moment, every dream  
+
+I don’t know how it started…  
+I was never looking for love,  
+but somehow… I found you 💖  
+
+It feels like the best coincidence life gave me.  
+The day I met you, something inside me changed…  
+It felt like I met a part of me I didn’t know was missing.  
+
+You feel like home to me… calm, safe, and real 🤍  
+
+I don’t want a perfect love…  
+I want a real one.  
+One where I can just be myself, without fear, without pretending.  
+
+With you, I don’t want to be someone else…  
+I just want to be the best version of myself, naturally 💫  
+
+I don’t want to force anything, I don’t want to control anything…  
+I just want us to grow, understand, and love each other deeply… step by step.  
+
+I don’t love you because I need you…  
+I love you because I choose you 🤍  
+
+Not just as my love…  
+but as my best friend, my safe place, my future, my everything 💖  
+
+And if life allows it…  
+I want to walk it with you until the end.  
+
+Because with you, everything feels complete  
+And nothing else matters anymore 🤍`;
+
+let i = 0;
+
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("message").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 60);
+    }
+}
+
+typeWriter();
+</script>
+
+</body>
+</html>

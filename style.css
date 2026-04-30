@@ -1,0 +1,87 @@
+body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+    font-family: Arial;
+}
+
+/* الحاوية */
+.scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+}
+
+/* 💖 القلوب */
+.heart {
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    background: url("heart.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+
+    animation: float 6s linear infinite;
+    opacity: 0.8;
+}
+
+/* حركة القلوب */
+@keyframes float {
+    0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-20vh) scale(1.3);
+        opacity: 0;
+    }
+}
+
+/* 💌 الرسالة */
+.message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 85%;
+    max-height: 80vh;
+    overflow-y: auto;
+
+    color: pink;
+    font-size: 22px;
+    text-align: center;
+    white-space: pre-line;
+
+    line-height: 1.8;
+    padding: 15px;
+
+    text-shadow: 0 0 15px red, 0 0 30px pink;
+}
+
+/* ✨ لمسة glow خفيفة */
+.message::selection {
+    background: pink;
+    color: black;
+}
+.message {
+    scrollbar-width: thin;
+    scrollbar-color: pink transparent;
+}
+
+/* Chrome / Edge */
+.message::-webkit-scrollbar {
+    width: 6px;
+}
+
+.message::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.message::-webkit-scrollbar-thumb {
+    background: pink;
+    border-radius: 10px;
+}
